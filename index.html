@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Машинка</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(#a9e5ff 70%, #ddd 70%);
+    }
+
+    .car {
+      position: fixed;
+      bottom: 30vh;
+      left: 0;
+      width: 200px;
+      height: 70px;
+      animation: drive 4s ease-out forwards;
+    }
+
+    .body {
+      position: absolute;
+      bottom: 12px;
+      width: 200px;
+      height: 38px;
+      border-radius: 18px 30px 8px 8px;
+      background: #e63946;
+    }
+
+    .body::before {
+      content: "";
+      position: absolute;
+      left: 48px;
+      top: -27px;
+      width: 95px;
+      height: 32px;
+      border-radius: 45px 45px 0 0;
+      background: #e63946;
+    }
+
+    .body::after {
+      content: "";
+      position: absolute;
+      left: 68px;
+      top: -21px;
+      width: 55px;
+      height: 21px;
+      border-radius: 30px 30px 0 0;
+      background: #bde0fe;
+    }
+
+    .wheel {
+      position: absolute;
+      bottom: 0;
+      width: 34px;
+      height: 34px;
+      border: 7px solid #222;
+      border-radius: 50%;
+      background: #aaa;
+    }
+
+    .wheel:first-of-type {
+      left: 28px;
+    }
+
+    .wheel:last-of-type {
+      right: 28px;
+    }
+
+    @keyframes drive {
+      from {
+        transform: translateX(-200px);
+      }
+      to {
+        transform: translateX(calc(100vw - 250px));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="car">
+    <div class="body"></div>
+    <div class="wheel"></div>
+    <div class="wheel"></div>
+  </div>
+</body>
+</html>
+```
